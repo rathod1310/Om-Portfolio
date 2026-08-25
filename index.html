@@ -1,0 +1,1755 @@
+<!DOCTYPE html>
+<html lang="en" class="dark-theme">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Om Rathod — Python & Backend Developer | ERPNext Specialist</title>
+  <meta name="description"
+    content="Om Rathod is a Python & Django Developer and ERPNext Specialist based in Ahmedabad, building scalable backend systems, robust APIs, and custom ERP solutions.">
+  <meta name="keywords"
+    content="Om Rathod, Python Developer, Django, ERPNext, Frappe, Backend Developer, Ahmedabad, Web Developer, Full Stack">
+  <meta name="author" content="Om Rathod">
+
+  <!-- Open Graph / Meta -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Om Rathod — Python Developer & ERPNext Specialist">
+  <meta property="og:description"
+    content="Building robust backend systems, scalable Django architectures, and Frappe ERPNext solutions.">
+  <meta property="og:image" content="Assets/Icons/logo2.png">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="Assets/Icons/favicon.png">
+  <link rel="apple-touch-icon" href="Assets/Icons/favicon.png">
+
+  <!-- Fonts & Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+
+  <!-- GSAP Animation Library -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+</head>
+
+<body data-theme="indigo">
+
+  <!-- ========================================================
+       CINEMATIC PAGE LOADER (inspired by 25residences.com)
+  ======================================================== -->
+  <div class="page-loader" id="pageLoader" aria-hidden="true">
+    <div class="loader-bg">
+      <center>
+        <!-- Top pane - slides up to reveal -->
+        <div class="loader-pane loader-pane--top" id="loaderPaneTop">
+          <div class="loader-pane-content">
+            <div class="loader-name-top">Om<span class="loader-dot-accent">.</span>Rathod</div>
+          </div>
+        </div>
+        <!-- Bottom pane - slides down to reveal -->
+        <div class="loader-pane loader-pane--bottom" id="loaderPaneBottom">
+          <div class="loader-pane-content">
+            <div class="loader-name-bottom">Om<span class="loader-dot-accent">.</span>Rathod</div>
+          </div>
+        </div>
+      </center>
+      <!-- Center logo & text -->
+      <div class="loader-center" id="loaderCenter">
+        <div class="loader-logo-wrap">
+          <div class="loader-logo-ring" id="loaderRing"></div>
+          <div class="loader-logo-text" id="loaderLogoText">
+            <span class="loader-angle">&lt;</span>
+            <span class="loader-morph-text" id="loaderMorphText">Om</span>
+            <span class="loader-angle">/&gt;</span>
+          </div>
+        </div>
+        <div class="loader-tagline" id="loaderTagline">Python &amp; Backend Developer</div>
+        <div class="loader-progress-wrap">
+          <div class="loader-progress-bar" id="loaderProgressBar"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Custom Magnetic Cursor -->
+  <div class="custom-cursor" id="customCursor" aria-hidden="true">
+    <div class="cursor-dot" id="cursorDot"></div>
+    <div class="cursor-ring" id="cursorRing">
+      <span class="cursor-text" id="cursorText"></span>
+    </div>
+  </div>
+
+  <!-- Scroll Progress Indicator -->
+  <div class="scroll-progress-container" aria-hidden="true">
+    <div class="scroll-progress-bar" id="scrollProgressBar"></div>
+  </div>
+
+  <!-- Ambient Dynamic Background -->
+  <div class="ambient-bg" aria-hidden="true">
+    <canvas id="ambientCanvas" class="ambient-canvas"></canvas>
+    <div class="gradient-glow glow-1"></div>
+    <div class="gradient-glow glow-2"></div>
+    <div class="gradient-glow glow-3"></div>
+    <div class="noise-overlay"></div>
+  </div>
+
+  <!-- Audio / SFX Feedback Element -->
+  <audio id="audioClick" preload="none"></audio>
+
+  <!-- NAVIGATION -->
+  <header class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="#hero" class="nav-brand magnetic" data-cursor="HOME" aria-label="Om Rathod Portfolio">
+        <span class="brand-code">&lt;</span>
+        <span class="brand-name">Om</span>
+        <span class="brand-dot">.</span>
+        <span class="brand-surname">Rathod</span>
+        <span class="brand-code">/&gt;</span>
+      </a>
+
+      <!-- Desktop Nav Menu -->
+      <nav class="nav-menu" id="navMenu">
+        <a href="#hero" class="nav-item active" data-nav="hero" data-cursor="GOTO">
+          <span class="nav-index">01.</span>
+          <span class="nav-label">Home</span>
+        </a>
+        <a href="#about" class="nav-item" data-nav="about" data-cursor="GOTO">
+          <span class="nav-index">02.</span>
+          <span class="nav-label">About</span>
+        </a>
+        <a href="#skills" class="nav-item" data-nav="skills" data-cursor="GOTO">
+          <span class="nav-index">03.</span>
+          <span class="nav-label">Skills</span>
+        </a>
+        <a href="#journey" class="nav-item" data-nav="journey" data-cursor="GOTO">
+          <span class="nav-index">04.</span>
+          <span class="nav-label">Journey</span>
+        </a>
+        <a href="#terminal" class="nav-item" data-nav="terminal" data-cursor="CLI">
+          <span class="nav-index">05.</span>
+          <span class="nav-label">CLI</span>
+        </a>
+        <a href="#projects" class="nav-item" data-nav="projects" data-cursor="GOTO">
+          <span class="nav-index">06.</span>
+          <span class="nav-label">Projects</span>
+        </a>
+        <a href="#contact" class="nav-item" data-nav="contact" data-cursor="TALK">
+          <span class="nav-index">07.</span>
+          <span class="nav-label">Contact</span>
+        </a>
+        <span class="nav-active-pill" id="navPill"></span>
+      </nav>
+
+      <!-- Nav Actions & Controls -->
+      <div class="nav-actions">
+        <!-- Sound FX Toggle -->
+        <!-- <button class="nav-control-btn magnetic" id="soundToggle" title="Toggle Sound FX"
+          aria-label="Toggle Sound Effects">
+          <i class="fas fa-volume-xmark" id="soundIcon"></i>
+        </button> -->
+
+        <!-- Theme Accent Switcher -->
+        <div class="theme-picker">
+          <button class="nav-control-btn magnetic" id="themeToggle" title="Change Theme Accent"
+            aria-label="Switch Theme Palette">
+            <i class="fas fa-palette"></i>
+          </button>
+          <div class="theme-dropdown" id="themeDropdown">
+            <button class="theme-opt" data-set-theme="indigo"><span class="theme-swatch indigo"></span> Indigo
+              Violet</button>
+            <button class="theme-opt" data-set-theme="emerald"><span class="theme-swatch emerald"></span> Cyber
+              Emerald</button>
+            <button class="theme-opt" data-set-theme="cyan"><span class="theme-swatch cyan"></span> Electric
+              Cyan</button>
+            <button class="theme-opt" data-set-theme="amber"><span class="theme-swatch amber"></span> Sunset
+              Amber</button>
+          </div>
+        </div>
+
+        <!-- Resume CTA Button -->
+        <a href="Assets/Om_Rathod_Python_Developer.pdf" download class="btn btn-sm btn-ghost nav-resume-btn magnetic"
+          data-cursor="PDF">
+          <i class="fas fa-download"></i>
+          <span>Resume</span>
+        </a>
+
+        <!-- Mobile Hamburger Toggle -->
+        <button class="nav-hamburger" id="navHamburger" aria-label="Toggle Menu" aria-expanded="false">
+          <span class="bar bar-1"></span>
+          <span class="bar bar-2"></span>
+          <span class="bar bar-3"></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Drawer Menu -->
+    <div class="mobile-drawer" id="mobileDrawer">
+      <div class="drawer-inner">
+        <div class="drawer-header">
+          <span class="drawer-brand">om.rathod()</span>
+          <span class="drawer-status"><span class="pulse-dot"></span> Available for Hire</span>
+        </div>
+        <nav class="drawer-nav">
+          <a href="#hero" class="drawer-link" data-nav="hero"><span>01</span> Home</a>
+          <a href="#about" class="drawer-link" data-nav="about"><span>02</span> About</a>
+          <a href="#skills" class="drawer-link" data-nav="skills"><span>03</span> Skills</a>
+          <a href="#journey" class="drawer-link" data-nav="journey"><span>04</span> Journey</a>
+          <a href="#terminal" class="drawer-link" data-nav="terminal"><span>05</span> Terminal CLI</a>
+          <a href="#projects" class="drawer-link" data-nav="projects"><span>06</span> Projects</a>
+          <a href="#contact" class="drawer-link" data-nav="contact"><span>07</span> Contact</a>
+        </nav>
+        <div class="drawer-footer">
+          <a href="Assets/Om_Rathod_Python_Developer.pdf" download class="btn btn-primary btn-full">
+            <i class="fas fa-file-arrow-down"></i> Download Resume
+          </a>
+          <div class="drawer-socials">
+            <a href="https://github.com/rathod1310" target="_blank" rel="noopener" aria-label="GitHub"><i
+                class="fab fa-github"></i></a>
+            <a href="https://www.linkedin.com/in/rathod-om-230a28355/" target="_blank" rel="noopener"
+              aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+            <a href="mailto:rathodom1310@gmail.com" aria-label="Email"><i class="fas fa-envelope"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Sticky Social Sidebar -->
+  <aside class="social-sidebar" aria-label="Social links">
+    <div class="social-sidebar-inner">
+      <a href="https://github.com/rathod1310" target="_blank" rel="noopener" class="social-icon magnetic"
+        data-cursor="GITHUB" aria-label="GitHub Profile">
+        <i class="fab fa-github"></i>
+      </a>
+      <a href="https://www.linkedin.com/in/rathod-om-230a28355/" target="_blank" rel="noopener"
+        class="social-icon magnetic" data-cursor="LINKEDIN" aria-label="LinkedIn Profile">
+        <i class="fab fa-linkedin-in"></i>
+      </a>
+      <a href="mailto:rathodom1310@gmail.com" class="social-icon magnetic" data-cursor="EMAIL"
+        aria-label="Direct Email">
+        <i class="fas fa-envelope"></i>
+      </a>
+      <a href="tel:+917600980312" class="social-icon magnetic" data-cursor="CALL" aria-label="Direct Phone">
+        <i class="fas fa-phone"></i>
+      </a>
+      <div class="social-line"></div>
+    </div>
+  </aside>
+
+  <!-- Sticky Quick Email Indicator on Right -->
+  <div class="email-sidebar" aria-hidden="true">
+    <a href="mailto:rathodom1310@gmail.com" class="email-link magnetic" data-cursor="COPY">rathodom1310@gmail.com</a>
+    <div class="email-line"></div>
+  </div>
+
+  <main id="mainContent">
+
+    <!-- ========================================================
+         HERO SECTION
+    ======================================================== -->
+    <section class="section hero-section" id="hero">
+      <div class="section-container hero-grid">
+
+        <!-- Hero Copy Content -->
+        <div class="hero-content">
+          <div class="hero-status-pill animate-fade-in" data-cursor="STATUS">
+            <span class="status-indicator"><span class="pulse-ring"></span></span>
+            <span class="status-text">Available for Full-time Roles & Projects</span>
+          </div>
+
+          <div class="hero-headline-wrap">
+            <p class="hero-intro font-mono animate-slide-up" style="--delay: 0.1s;">
+              <span class="accent-text">&gt;</span> Hello world, I'm
+            </p>
+            <h1 class="hero-title animate-slide-up hero-name-reveal" style="--delay: 0.2s;">
+              Om Rathod<span class="title-accent">.</span>
+            </h1>
+            <h2 class="hero-subtitle animate-slide-up" style="--delay: 0.3s;">
+              Building <span class="gradient-text type-rotator" id="typeRotator">Backend Systems</span> &amp;
+              Integrations.
+            </h2>
+          </div>
+
+          <p class="hero-description animate-slide-up" style="--delay: 0.4s;">
+            <strong>Python &amp; Django Developer</strong> and <strong>Frappe ERPNext Specialist</strong> with 0.6+
+            years of practical experience crafting high-performance backend systems, REST APIs, and enterprise data sync
+            pipelines.
+          </p>
+
+          <!-- Action Buttons -->
+          <div class="hero-actions animate-slide-up" style="--delay: 0.5s;">
+            <a href="#projects" class="btn btn-primary magnetic" data-cursor="EXPLORE">
+              <span>View Projects</span>
+              <i class="fas fa-arrow-down-long"></i>
+            </a>
+            <a href="#contact" class="btn btn-outline magnetic" data-cursor="CONNECT">
+              <i class="fas fa-terminal"></i>
+              <span>Get In Touch</span>
+            </a>
+            <a href="Assets/Om_Rathod_Python_Developer.pdf" download class="btn btn-ghost magnetic"
+              data-cursor="DOWNLOAD">
+              <i class="fas fa-file-arrow-down"></i>
+              <span>CV / Resume</span>
+            </a>
+          </div>
+
+          <!-- Hero Tech Badges -->
+          <div class="hero-stack-bar animate-slide-up" style="--delay: 0.6s;">
+            <span class="stack-title font-mono">Core Tech:</span>
+            <div class="stack-pills">
+              <span class="tech-pill magnetic" data-cursor="PYTHON"><i class="fab fa-python"></i> Python</span>
+              <span class="tech-pill magnetic" data-cursor="DJANGO"><i class="fas fa-layer-group"></i> Django</span>
+              <span class="tech-pill magnetic" data-cursor="ERPNEXT"><i class="fas fa-boxes-stacked"></i> ERPNext</span>
+              <span class="tech-pill magnetic" data-cursor="FRAPPE"><i class="fas fa-cubes"></i> Frappe</span>
+              <span class="tech-pill magnetic" data-cursor="MYSQL"><i class="fas fa-database"></i> MySQL</span>
+              <span class="tech-pill magnetic" data-cursor="REST"><i class="fas fa-network-wired"></i> REST API</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hero Interactive Visual Card -->
+        <div class="hero-visual-col animate-scale-in" style="--delay: 0.3s;">
+          <div class="hero-showcase-card tilt-card" id="heroTiltCard">
+            <div class="card-spotlight"></div>
+
+            <!-- Window Header -->
+            <div class="window-bar">
+              <div class="window-controls">
+                <span class="dot close"></span>
+                <span class="dot minimize"></span>
+                <span class="dot expand"></span>
+              </div>
+              <div class="window-title font-mono">
+                <i class="fab fa-python"></i> om_developer.py
+              </div>
+              <div class="window-status font-mono">v2.4 • running</div>
+            </div>
+
+            <!-- Python Code Playground Simulation -->
+            <div class="code-editor-body">
+              <div class="line-numbers font-mono" aria-hidden="true">
+                1<br>2<br>3<br>4<br>5<br>6<br>7<br>8<br>9<br>10<br>11<br>12<br>13<br>14<br>15<br>16
+              </div>
+              <pre class="code-content font-mono" id="heroCodeSnippet"><code><span class="c-kw">class</span> <span class="c-cls">PythonDeveloper</span>:
+    <span class="c-kw">def</span> <span class="c-fn">__init__</span>(<span class="c-self">self</span>):
+        <span class="c-self">self</span>.name = <span class="c-str">"Om Rathod"</span>
+        <span class="c-self">self</span>.education = <span class="c-str">"MCA | BCA"</span>
+        <span class="c-self">self</span>.skills = [
+            <span class="c-str">"Python"</span>, <span class="c-str">"Django"</span>, 
+            <span class="c-str">"ERPNext"</span>, <span class="c-str">"Frappe"</span>, <span class="c-str">"MySQL"</span>
+        ]
+        <span class="c-self">self</span>.status = <span class="c-str">"Ready for impact"</span>
+
+    <span class="c-kw">def</span> <span class="c-fn">build_solution</span>(<span class="c-self">self</span>, problem):
+        <span class="c-kw">return</span> <span class="c-str">f"Robust backend system engineered."</span>
+
+dev = <span class="c-cls">PythonDeveloper</span>()
+<span class="c-fn">print</span>(dev.build_solution(<span class="c-str">"Scale business"</span>))</code></pre>
+            </div>
+
+            <!-- Interactive Avatar Overlay & Floating Tech Chips -->
+            <!-- <div class="avatar-interactive-wrapper">
+              <div class="avatar-badge-glow"></div>
+              <div class="avatar-img-box">
+                <img src="Assets/Icons/logo2.png" alt="Om Rathod - Python Developer Avatar" class="avatar-portrait">
+              </div> -->
+
+            <!-- Floating Floating Parallax Chips -->
+            <!-- <div class="floating-chip chip-django magnetic" data-speed="2">
+                <i class="fas fa-fire"></i> Django MVC
+              </div>
+              <div class="floating-chip chip-erp magnetic" data-speed="-1.5">
+                <i class="fas fa-cubes"></i> ERPNext Flow
+              </div>
+              <div class="floating-chip chip-python magnetic" data-speed="1.8">
+                <i class="fab fa-python"></i> Clean Code
+              </div>
+              <div class="floating-chip chip-db magnetic" data-speed="-2">
+                <i class="fas fa-database"></i> SQL Relational
+              </div>
+            </div> -->
+
+            <!-- Card Bottom Bar -->
+            <div class="card-footer-meta">
+              <div class="meta-indicator"><i class="fas fa-check-double text-emerald"></i> Ready to Deploy</div>
+              <div class="meta-location"><i class="fas fa-location-dot"></i> Ahmedabad, IN</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Mouse Scroll Cue -->
+      <a href="#about" class="scroll-cue magnetic" data-cursor="SCROLL" aria-label="Scroll down to About section">
+        <div class="mouse-icon">
+          <div class="mouse-wheel"></div>
+        </div>
+        <span class="scroll-label font-mono">SCROLL_DOWN()</span>
+      </a>
+    </section>
+
+    <!-- ========================================================
+         METRICS / HIGHLIGHTS STRIP
+    ======================================================== -->
+    <section class="metrics-strip">
+      <div class="section-container metrics-grid">
+        <div class="metric-card scroll-reveal">
+          <div class="metric-icon"><i class="fas fa-calendar-check"></i></div>
+          <div class="metric-info">
+            <div class="metric-num"><span class="counter" data-target="6">0</span><span class="suffix">+ Months</span>
+            </div>
+            <p class="metric-label">Practical Dev Experience (0.6 Yrs)</p>
+          </div>
+        </div>
+
+        <div class="metric-card scroll-reveal" style="--delay: 0.1s;">
+          <div class="metric-icon"><i class="fas fa-rocket"></i></div>
+          <div class="metric-info">
+            <div class="metric-num"><span class="counter" data-target="4">0</span><span class="suffix">+</span></div>
+            <p class="metric-label">Shipped Core Projects</p>
+          </div>
+        </div>
+
+        <div class="metric-card scroll-reveal" style="--delay: 0.2s;">
+          <div class="metric-icon"><i class="fas fa-briefcase"></i></div>
+          <div class="metric-info">
+            <div class="metric-num"><span class="counter" data-target="2">0</span><span class="suffix"></span></div>
+            <p class="metric-label">Companies &amp; Internships</p>
+          </div>
+        </div>
+
+        <div class="metric-card scroll-reveal" style="--delay: 0.3s;">
+          <div class="metric-icon"><i class="fas fa-code-commit"></i></div>
+          <div class="metric-info">
+            <div class="metric-num"><span class="counter" data-target="100">0</span><span class="suffix">%</span></div>
+            <p class="metric-label">Commitment &amp; Dedication</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================
+         ABOUT SECTION
+    ======================================================== -->
+    <section class="section about-section" id="about">
+      <div class="section-container">
+
+        <!-- Section Header -->
+        <div class="section-header">
+          <div class="section-divider-line" aria-hidden="true">
+            <span class="divider-thick-bar"></span>
+          </div>
+          <div class="section-kicker font-mono gsap-fade-up">
+            <span class="accent-hash">#</span> 01 — IDENTITY &amp; PHILOSOPHY
+          </div>
+          <h2 class="section-title" data-split-title>
+            Engineering Backend Systems with <span class="gradient-text">Precision</span>
+          </h2>
+          <p class="section-subtitle gsap-fade-up">
+            A developer who bridges database logic, business requirements, and high-performance server architectures.
+          </p>
+        </div>
+
+        <div class="about-grid">
+          <!-- About Visual Media -->
+          <div class="about-visual-wrapper scroll-reveal">
+            <div class="about-card tilt-card" id="aboutTiltCard">
+              <div class="card-spotlight"></div>
+              <div class="about-image-frame">
+                <img src="Assets/Icons/aboutimg.png" alt="Om Rathod working on Python and ERPNext development"
+                  class="about-illustration">
+              </div>
+              <div class="about-floating-badge glass-card">
+                <div class="badge-icon"><i class="fab fa-python"></i></div>
+                <div class="badge-text">
+                  <strong>Backend Craftsman</strong>
+                  <span>Clean • Scalable • Tested</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- About Narrative -->
+          <div class="about-content scroll-reveal" style="--delay: 0.15s;">
+            <div class="about-tabs-nav">
+              <button class="about-tab-btn active font-mono" data-about-tab="bio">
+                <i class="fas fa-user-astronaut"></i> 01. Who I Am
+              </button>
+              <button class="about-tab-btn font-mono" data-about-tab="approach">
+                <i class="fas fa-compass-drafting"></i> 02. My Approach
+              </button>
+              <button class="about-tab-btn font-mono" data-about-tab="erp">
+                <i class="fas fa-cubes"></i> 03. ERP &amp; Enterprise
+              </button>
+            </div>
+
+            <!-- Tab Content 1: Bio -->
+            <div class="about-tab-panel active" id="tab-bio">
+              <p class="about-lead">
+                I am an <strong>MCA Graduate</strong> and <strong>Backend Developer</strong> specializing in Python,
+                Django, and Frappe ERPNext.
+              </p>
+              <p class="about-paragraph">
+                With <strong>0.6+ years (6+ months) of practical industry experience</strong> across internships and
+                development at <strong>Pseudocode Technolab &amp; Pseudocode Infotech</strong>, I have worked on
+                production challenges including database normalization, secure authentication, RESTful APIs, and
+                business workflow automation.
+              </p>
+              <p class="about-paragraph">
+                Currently, I am actively developing an automated data synchronization middleware between <strong>Tally
+                  ERP and ERPNext</strong> using Python &amp; Django. I focus on writing clean, readable code and
+                building dependable backend architectures.
+              </p>
+            </div>
+
+            <!-- Tab Content 2: Approach -->
+            <div class="about-tab-panel" id="tab-approach">
+              <p class="about-lead">
+                Write code that humans can understand and systems can execute effortlessly.
+              </p>
+              <ul class="about-feature-list">
+                <li>
+                  <i class="fas fa-check-circle text-accent"></i>
+                  <div><strong>MVT / MVC Architecture:</strong> Strict separation of concerns for clean maintainability.
+                  </div>
+                </li>
+                <li>
+                  <i class="fas fa-check-circle text-accent"></i>
+                  <div><strong>Optimized Queries:</strong> Efficient SQL indexing, Django ORM
+                    `select_related`/`prefetch_related` to eliminate N+1 bottlenecks.</div>
+                </li>
+                <li>
+                  <i class="fas fa-check-circle text-accent"></i>
+                  <div><strong>RESTful Standards:</strong> Predictable endpoints, proper status codes, and bulletproof
+                    input validation.</div>
+                </li>
+                <li>
+                  <i class="fas fa-check-circle text-accent"></i>
+                  <div><strong>Continuous Learning:</strong> Constantly adapting to modern frameworks, tools, and best
+                    design practices.</div>
+                </li>
+              </ul>
+            </div>
+
+            <!-- Tab Content 3: ERP -->
+            <div class="about-tab-panel" id="tab-erp">
+              <p class="about-lead">
+                Mastering the Frappe Ecosystem &amp; Enterprise Resource Planning.
+              </p>
+              <p class="about-paragraph">
+                ERP systems are the nervous system of modern organizations. I have hands-on expertise building custom
+                <strong>DocTypes</strong>, server scripts, workflow hooks, and client scripts across ERPNext's core
+                modules: <strong>Buying, Selling, Stock, and Manufacturing</strong>.
+              </p>
+              <p class="about-paragraph">
+                I built a complete Library Management System on Frappe ERPNext to manage book lifecycles, membership
+                subscriptions, automated fine computations, and real-time stock balances.
+              </p>
+            </div>
+
+            <!-- Quick Specs Info Grid -->
+            <div class="about-info-grid">
+              <div class="info-item">
+                <span class="info-label font-mono"><i class="fas fa-map-pin"></i> Location:</span>
+                <span class="info-val">Ahmedabad, Gujarat, India</span>
+              </div>
+              <div class="info-item">
+                <span class="info-label font-mono"><i class="fas fa-graduation-cap"></i> Degree:</span>
+                <span class="info-val">BCA • MCA</span>
+              </div>
+              <div class="info-item">
+                <span class="info-label font-mono"><i class="fas fa-laptop-code"></i> Focus:</span>
+                <span class="info-val">Python, Django, ERPNext, APIs</span>
+              </div>
+              <div class="info-item">
+                <span class="info-label font-mono"><i class="fas fa-envelope"></i> Email:</span>
+                <span class="info-val"><a href="mailto:rathodom1310@gmail.com"
+                    class="link-hover">rathodom1310@gmail.com</a></span>
+              </div>
+            </div>
+
+            <div class="about-cta-row">
+              <a href="Assets/Om_Rathod_Python_Developer.pdf" download class="btn btn-primary magnetic"
+                data-cursor="DOWNLOAD">
+                <i class="fas fa-file-pdf"></i> Download Official Resume
+              </a>
+              <a href="#skills" class="btn btn-ghost magnetic" data-cursor="SKILLS">
+                <span>Explore Technical Stack</span> <i class="fas fa-arrow-right"></i>
+              </a>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ========================================================
+         SKILLS & TECH MATRIX SECTION
+    ======================================================== -->
+    <section class="section skills-section" id="skills">
+      <div class="section-container">
+
+        <!-- Section Header -->
+        <div class="section-header">
+          <div class="section-divider-line" aria-hidden="true">
+            <span class="divider-thick-bar"></span>
+          </div>
+          <div class="section-kicker font-mono gsap-fade-up">
+            <span class="accent-hash">#</span> 02 — REQUIREMENTS.TXT
+          </div>
+          <h2 class="section-title" data-split-title>
+            Technical Arsenal &amp; <span class="gradient-text">Capabilities</span>
+          </h2>
+          <p class="section-subtitle gsap-fade-up">
+            A comprehensive overview of languages, frameworks, databases, and tooling in my daily toolkit.
+          </p>
+        </div>
+
+        <!-- Skills Filter Bar -->
+        <div class="skills-filter-nav scroll-reveal">
+          <button class="filter-btn active font-mono" data-filter="all">All Modules (12)</button>
+          <button class="filter-btn font-mono" data-filter="backend">Backend &amp; Languages</button>
+          <button class="filter-btn font-mono" data-filter="erp">ERP &amp; Frameworks</button>
+          <button class="filter-btn font-mono" data-filter="database">Databases &amp; Storage</button>
+          <button class="filter-btn font-mono" data-filter="tools">Frontend &amp; DevOps</button>
+        </div>
+
+        <!-- Skills Grid Container -->
+        <div class="skills-grid" id="skillsGrid">
+
+          <!-- Python -->
+          <div class="skill-card tilt-card scroll-reveal" data-category="backend">
+            <div class="card-spotlight"></div>
+            <div class="skill-header">
+              <div class="skill-icon-wrap python"><i class="fab fa-python"></i></div>
+              <span class="skill-badge-level font-mono">Core • 90%</span>
+            </div>
+            <h3 class="skill-name">Python 3</h3>
+            <p class="skill-desc">OOP, Data Structures, Decorators, Generators, AsyncIO, Web Scraping, Scripting &
+              Automation.</p>
+            <div class="skill-meter">
+              <div class="meter-fill" style="--percent: 90%;"></div>
+            </div>
+          </div>
+
+          <!-- Django -->
+          <div class="skill-card tilt-card scroll-reveal" data-category="backend erp" style="--delay: 0.05s;">
+            <div class="card-spotlight"></div>
+            <div class="skill-header">
+              <div class="skill-icon-wrap django"><i class="fas fa-fire"></i></div>
+              <span class="skill-badge-level font-mono">Advanced • 88%</span>
+            </div>
+            <h3 class="skill-name">Django &amp; DRF</h3>
+            <p class="skill-desc">MVT Pattern, ORM Optimization, Authentication, Middleware, REST APIs, Signals, Admin
+              Customization.</p>
+            <div class="skill-meter">
+              <div class="meter-fill" style="--percent: 88%;"></div>
+            </div>
+          </div>
+
+          <!-- ERPNext -->
+          <div class="skill-card tilt-card scroll-reveal" data-category="erp" style="--delay: 0.1s;">
+            <div class="card-spotlight"></div>
+            <div class="skill-header">
+              <div class="skill-icon-wrap erp"><i class="fas fa-boxes-stacked"></i></div>
+              <span class="skill-badge-level font-mono">Specialist • 85%</span>
+            </div>
+            <h3 class="skill-name">ERPNext</h3>
+            <p class="skill-desc">Buying, Selling, Stock, Manufacturing, Custom Workflows, Print Formats, Server &
+              Client Scripts.</p>
+            <div class="skill-meter">
+              <div class="meter-fill" style="--percent: 85%;"></div>
+            </div>
+          </div>
+
+          <!-- Frappe Framework -->
+          <div class="skill-card tilt-card scroll-reveal" data-category="erp" style="--delay: 0.15s;">
+            <div class="card-spotlight"></div>
+            <div class="skill-header">
+              <div class="skill-icon-wrap frappe"><i class="fas fa-cubes"></i></div>
+              <span class="skill-badge-level font-mono">Specialist • 85%</span>
+            </div>
+            <h3 class="skill-name">Frappe Framework</h3>
+            <p class="skill-desc">DocTypes Architecture, Hooks, Bench CLI, MariaDB Integration, Jinja Templating, Role
+              Permissions.</p>
+            <div class="skill-meter">
+              <div class="meter-fill" style="--percent: 85%;"></div>
+            </div>
+          </div>
+
+          <!-- MySQL / MariaDB -->
+          <div class="skill-card tilt-card scroll-reveal" data-category="database" style="--delay: 0.2s;">
+            <div class="card-spotlight"></div>
+            <div class="skill-header">
+              <div class="skill-icon-wrap mysql"><i class="fas fa-database"></i></div>
+              <span class="skill-badge-level font-mono">Proficient • 85%</span>
+            </div>
+            <h3 class="skill-name">MySQL &amp; MariaDB</h3>
+            <p class="skill-desc">Complex Joins, Schema Modeling, Indexing, Triggers, Views, Transactions & Performance
+              Tuning.</p>
+            <div class="skill-meter">
+              <div class="meter-fill" style="--percent: 85%;"></div>
+            </div>
+          </div>
+
+          <!-- SQLite -->
+          <div class="skill-card tilt-card scroll-reveal" data-category="database" style="--delay: 0.25s;">
+            <div class="card-spotlight"></div>
+            <div class="skill-header">
+              <div class="skill-icon-wrap sqlite"><i class="fas fa-hard-drive"></i></div>
+              <span class="skill-badge-level font-mono">Proficient • 88%</span>
+            </div>
+            <h3 class="skill-name">SQLite3</h3>
+            <p class="skill-desc">Lightweight embedded database management, testing setups, schema migrations, and rapid
+              prototypes.</p>
+            <div class="skill-meter">
+              <div class="meter-fill" style="--percent: 88%;"></div>
+            </div>
+          </div>
+
+          <!-- JavaScript -->
+          <div class="skill-card tilt-card scroll-reveal" data-category="tools" style="--delay: 0.3s;">
+            <div class="card-spotlight"></div>
+            <div class="skill-header">
+              <div class="skill-icon-wrap js"><i class="fab fa-js"></i></div>
+              <span class="skill-badge-level font-mono">Basics • 75%</span>
+            </div>
+            <h3 class="skill-name">JavaScript (Basics)</h3>
+            <p class="skill-desc">DOM Manipulation, Event Listeners, Fetch API, ERPNext client scripts, and interactive
+              UI logic.</p>
+            <div class="skill-meter">
+              <div class="meter-fill" style="--percent: 75%;"></div>
+            </div>
+          </div>
+
+          <!-- HTML5 & CSS3 -->
+          <div class="skill-card tilt-card scroll-reveal" data-category="tools" style="--delay: 0.35s;">
+            <div class="card-spotlight"></div>
+            <div class="skill-header">
+              <div class="skill-icon-wrap html"><i class="fab fa-html5"></i></div>
+              <span class="skill-badge-level font-mono">Advanced • 90%</span>
+            </div>
+            <h3 class="skill-name">HTML5 &amp; CSS3</h3>
+            <p class="skill-desc">Semantic HTML, Flexbox, CSS Grid, Responsive Design, CSS Animations, Glassmorphism,
+              Modern Layouts.</p>
+            <div class="skill-meter">
+              <div class="meter-fill" style="--percent: 90%;"></div>
+            </div>
+          </div>
+
+          <!-- Linux / Ubuntu -->
+          <div class="skill-card tilt-card scroll-reveal" data-category="tools" style="--delay: 0.4s;">
+            <div class="card-spotlight"></div>
+            <div class="skill-header">
+              <div class="skill-icon-wrap linux"><i class="fab fa-linux"></i></div>
+              <span class="skill-badge-level font-mono">Proficient • 82%</span>
+            </div>
+            <h3 class="skill-name">Linux &amp; Bash</h3>
+            <p class="skill-desc">Ubuntu Server, CLI Navigation, File Permissions, Process Management, Cron Jobs, Server
+              Setup.</p>
+            <div class="skill-meter">
+              <div class="meter-fill" style="--percent: 82%;"></div>
+            </div>
+          </div>
+
+          <!-- Git & GitHub -->
+          <div class="skill-card tilt-card scroll-reveal" data-category="tools" style="--delay: 0.45s;">
+            <div class="card-spotlight"></div>
+            <div class="skill-header">
+              <div class="skill-icon-wrap git"><i class="fab fa-git-alt"></i></div>
+              <span class="skill-badge-level font-mono">Proficient • 88%</span>
+            </div>
+            <h3 class="skill-name">Git &amp; Version Control</h3>
+            <p class="skill-desc">Branching Strategies, Merge Resolution, Pull Requests, Code Reviews, GitHub Workflows.
+            </p>
+            <div class="skill-meter">
+              <div class="meter-fill" style="--percent: 88%;"></div>
+            </div>
+          </div>
+
+          <!-- REST API Architecture -->
+          <div class="skill-card tilt-card scroll-reveal" data-category="backend" style="--delay: 0.5s;">
+            <div class="card-spotlight"></div>
+            <div class="skill-header">
+              <div class="skill-icon-wrap rest"><i class="fas fa-network-wired"></i></div>
+              <span class="skill-badge-level font-mono">Proficient • 85%</span>
+            </div>
+            <h3 class="skill-name">RESTful APIs</h3>
+            <p class="skill-desc">API design, JWT / Token Authentication, Postman testing, Serializers, Webhooks, Error
+              handling.</p>
+            <div class="skill-meter">
+              <div class="meter-fill" style="--percent: 85%;"></div>
+            </div>
+          </div>
+
+          <!-- Data Integration & Tally Sync -->
+          <div class="skill-card tilt-card scroll-reveal" data-category="backend erp" style="--delay: 0.55s;">
+            <div class="card-spotlight"></div>
+            <div class="skill-header">
+              <div class="skill-icon-wrap sync"><i class="fas fa-sync-alt"></i></div>
+              <span class="skill-badge-level font-mono">Specialist • 85%</span>
+            </div>
+            <h3 class="skill-name">Tally &amp; ERP Integration</h3>
+            <p class="skill-desc">Tally XML/REST data extraction, ERPNext API connectors, background sync workers, and
+              ledger reconciliation.</p>
+            <div class="skill-meter">
+              <div class="meter-fill" style="--percent: 85%;"></div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Infinite Skill Banner Stream -->
+        <div class="infinite-skills-stream scroll-reveal">
+          <div class="stream-track">
+            <span><i class="fab fa-python"></i> PYTHON</span>
+            <span><i class="fas fa-fire"></i> DJANGO</span>
+            <span><i class="fas fa-cubes"></i> FRAPPE</span>
+            <span><i class="fas fa-boxes-stacked"></i> ERPNEXT</span>
+            <span><i class="fas fa-database"></i> MYSQL</span>
+            <span><i class="fab fa-linux"></i> LINUX</span>
+            <span><i class="fab fa-git-alt"></i> GIT</span>
+            <span><i class="fab fa-js"></i> JAVASCRIPT</span>
+            <span><i class="fas fa-network-wired"></i> REST API</span>
+            <!-- Duplicate for infinite seamless scroll -->
+            <span><i class="fab fa-python"></i> PYTHON</span>
+            <span><i class="fas fa-fire"></i> DJANGO</span>
+            <span><i class="fas fa-cubes"></i> FRAPPE</span>
+            <span><i class="fas fa-boxes-stacked"></i> ERPNEXT</span>
+            <span><i class="fas fa-database"></i> MYSQL</span>
+            <span><i class="fab fa-linux"></i> LINUX</span>
+            <span><i class="fab fa-git-alt"></i> GIT</span>
+            <span><i class="fab fa-js"></i> JAVASCRIPT</span>
+            <span><i class="fas fa-network-wired"></i> REST API</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ========================================================
+         JOURNEY & TIMELINE (GIT LOG) SECTION
+    ======================================================== -->
+    <section class="section journey-section" id="journey">
+      <div class="section-container">
+
+        <!-- Section Header -->
+        <div class="section-header">
+          <div class="section-divider-line" aria-hidden="true">
+            <span class="divider-thick-bar"></span>
+          </div>
+          <div class="section-kicker font-mono gsap-fade-up">
+            <span class="accent-hash">#</span> 03 — GIT LOG --ONELINE
+          </div>
+          <h2 class="section-title" data-split-title>
+            Academic &amp; Professional <span class="gradient-text">Journey</span>
+          </h2>
+          <p class="section-subtitle gsap-fade-up">
+            A chronological timeline of education, career milestones, and practical industry experience.
+          </p>
+        </div>
+
+        <!-- Branch Switcher -->
+        <div class="branch-switch-wrapper scroll-reveal">
+          <div class="branch-switcher">
+            <button class="branch-pill-btn active font-mono" data-branch="experience">
+              <i class="fas fa-code-branch"></i> branch: main (Work Experience)
+            </button>
+            <button class="branch-pill-btn font-mono" data-branch="education">
+              <i class="fas fa-graduation-cap"></i> branch: academic (Education)
+            </button>
+          </div>
+        </div>
+
+        <!-- Timeline: Work Experience Branch -->
+        <div class="timeline-container active" id="branch-experience">
+          <div class="git-branch-line"></div>
+
+          <!-- Experience 2: Nivasync Infotech PVT LTD -->
+          <div class="timeline-node scroll-reveal">
+            <div class="node-marker"><i class="fas fa-code-commit"></i></div>
+            <div class="node-card glass-card tilt-card">
+              <div class="card-spotlight"></div>
+              <div class="node-header">
+                <div>
+                  <span class="node-period font-mono"><i class="far fa-calendar-alt"></i> Feb 2026 — Present</span>
+                  <h3 class="node-title">Python &amp; ERPNext Developer</h3>
+                  <h4 class="node-company"><i class="fas fa-building"></i> Nivasync Infotech Pvt Ltd</h4>
+                </div>
+                <span class="node-tag font-mono">Professional</span>
+              </div>
+              <p class="node-desc">
+                Developed and customized enterprise solutions on the <strong>Frappe Framework</strong> and
+                <strong>ERPNext</strong> platform.
+              </p>
+              <ul class="node-points">
+                <li><i class="fas fa-circle-chevron-right"></i> Engineered custom DocTypes, client-side scripts, and
+                  server-side hooks to tailor ERPNext for client workflows.</li>
+                <li><i class="fas fa-circle-chevron-right"></i> Implemented business logic across Buying, Selling, Stock
+                  Ledger, and Manufacturing operations.</li>
+                <li><i class="fas fa-circle-chevron-right"></i> Managed database schemas in MariaDB, built custom
+                  reports with SQL queries, and automated recurring report emails.</li>
+              </ul>
+              <div class="node-techs">
+                <span class="tech-tag">Frappe</span>
+                <span class="tech-tag">ERPNext</span>
+                <span class="tech-tag">Python</span>
+                <span class="tech-tag">MariaDB</span>
+                <span class="tech-tag">JavaScript</span>
+                <span class="tech-tag">Linux / Ubuntu</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Experience 1: Pseudocode Infotech -->
+          <div class="timeline-node scroll-reveal">
+            <div class="node-marker"><i class="fas fa-code-commit"></i></div>
+            <div class="node-card glass-card tilt-card">
+              <div class="card-spotlight"></div>
+              <div class="node-header">
+                <div>
+                  <span class="node-period font-mono"><i class="far fa-calendar-alt"></i> Apr 2023 — May 2024</span>
+                  <h3 class="node-title">Python &amp; ERPNext Developer</h3>
+                  <h4 class="node-company"><i class="fas fa-building"></i> Pseudocode Infotech</h4>
+                </div>
+                <span class="node-tag font-mono">Professional</span>
+              </div>
+              <p class="node-desc">
+                Developed and customized enterprise solutions on the <strong>Frappe Framework</strong> and
+                <strong>ERPNext</strong> platform.
+              </p>
+              <ul class="node-points">
+                <li><i class="fas fa-circle-chevron-right"></i> Engineered custom DocTypes, client-side scripts, and
+                  server-side hooks to tailor ERPNext for client workflows.</li>
+                <li><i class="fas fa-circle-chevron-right"></i> Implemented business logic across Buying, Selling, Stock
+                  Ledger, and Manufacturing operations.</li>
+                <li><i class="fas fa-circle-chevron-right"></i> Managed database schemas in MariaDB, built custom
+                  reports with SQL queries, and automated recurring report emails.</li>
+              </ul>
+              <div class="node-techs">
+                <span class="tech-tag">Frappe</span>
+                <span class="tech-tag">ERPNext</span>
+                <span class="tech-tag">Python</span>
+                <span class="tech-tag">MariaDB</span>
+                <span class="tech-tag">JavaScript</span>
+                <span class="tech-tag">Linux / Ubuntu</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Experience 2: Pseudocode Technolab -->
+          <div class="timeline-node scroll-reveal" style="--delay: 0.15s;">
+            <div class="node-marker"><i class="fas fa-code-commit"></i></div>
+            <div class="node-card glass-card tilt-card">
+              <div class="card-spotlight"></div>
+              <div class="node-header">
+                <div>
+                  <span class="node-period font-mono"><i class="far fa-calendar-alt"></i> Oct 2023 — Apr 2024</span>
+                  <h3 class="node-title">Python Developer Intern</h3>
+                  <h4 class="node-company"><i class="fas fa-building"></i> Pseudocode Technolab</h4>
+                </div>
+                <span class="node-tag font-mono">Internship (6 Months)</span>
+              </div>
+              <p class="node-desc">
+                Completed an intensive 6-month hands-on internship focusing on Python core architecture, web development
+                with Django, and relational database management.
+              </p>
+              <ul class="node-points">
+                <li><i class="fas fa-circle-chevron-right"></i> Built full-stack web modules, structured Django
+                  applications, and implemented user authentication workflows.</li>
+                <li><i class="fas fa-circle-chevron-right"></i> Collaborated with senior developers on API integrations,
+                  debugging complex issues, and database normalization.</li>
+                <li><i class="fas fa-circle-chevron-right"></i> Gained proficiency in version control using Git, agile
+                  sprints, and Linux server environments.</li>
+              </ul>
+              <div class="node-techs">
+                <span class="tech-tag">Python 3</span>
+                <span class="tech-tag">Django</span>
+                <span class="tech-tag">MySQL</span>
+                <span class="tech-tag">HTML5 / CSS3</span>
+                <span class="tech-tag">Git</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Timeline: Education Branch -->
+        <div class="timeline-container" id="branch-education" hidden>
+          <div class="git-branch-line"></div>
+
+          <!-- Education 1: MCA -->
+          <div class="timeline-node scroll-reveal">
+            <div class="node-marker edu"><i class="fas fa-graduation-cap"></i></div>
+            <div class="node-card glass-card tilt-card">
+              <div class="card-spotlight"></div>
+              <div class="node-header">
+                <div>
+                  <span class="node-period font-mono"><i class="far fa-calendar-alt"></i> 2024 — 2026</span>
+                  <h3 class="node-title">Master of Computer Application (MCA)</h3>
+                  <h4 class="node-company"><i class="fas fa-university"></i> Dr. Babasaheb Ambedkar Open University
+                    (BAOU)</h4>
+                </div>
+                <span class="node-tag edu font-mono">Completed</span>
+              </div>
+              <p class="node-desc">
+                Completed master's curriculum focusing on advanced software engineering, distributed backend systems,
+                database optimization, enterprise middleware, and scalable cloud architectures.
+              </p>
+            </div>
+          </div>
+
+          <!-- Education 2: BCA -->
+          <div class="timeline-node scroll-reveal" style="--delay: 0.15s;">
+            <div class="node-marker edu"><i class="fas fa-graduation-cap"></i></div>
+            <div class="node-card glass-card tilt-card">
+              <div class="card-spotlight"></div>
+              <div class="node-header">
+                <div>
+                  <span class="node-period font-mono"><i class="far fa-calendar-alt"></i> 2021 — 2024</span>
+                  <h3 class="node-title">Bachelor of Computer Application (BCA)</h3>
+                  <h4 class="node-company"><i class="fas fa-university"></i> President Institute Of Computer Application
+                  </h4>
+                </div>
+                <span class="node-tag edu font-mono">Graduated</span>
+              </div>
+              <p class="node-desc">
+                Comprehensive foundation in Computer Science fundamentals: Object-Oriented Programming (OOP), Data
+                Structures &amp; Algorithms, Relational Database Management (RDBMS), Operating Systems, and Web
+                Technologies.
+              </p>
+            </div>
+          </div>
+
+          <!-- Education 3: Higher Secondary -->
+          <div class="timeline-node scroll-reveal" style="--delay: 0.3s;">
+            <div class="node-marker edu"><i class="fas fa-school"></i></div>
+            <div class="node-card glass-card tilt-card">
+              <div class="card-spotlight"></div>
+              <div class="node-header">
+                <div>
+                  <span class="node-period font-mono"><i class="far fa-calendar-alt"></i> Completed 2021</span>
+                  <h3 class="node-title">Higher Secondary Certificate (HSC)</h3>
+                  <h4 class="node-company"><i class="fas fa-school"></i> Mangaldeep Vidhyalay</h4>
+                </div>
+                <span class="node-tag edu font-mono">Secondary</span>
+              </div>
+              <p class="node-desc">
+                Solid academic grounding in mathematics, science, and foundational computer applications.
+              </p>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ========================================================
+         INTERACTIVE DEVELOPER TERMINAL CLI PLAYGROUND
+    ======================================================== -->
+    <section class="section terminal-section" id="terminal">
+      <div class="section-container">
+
+        <!-- Section Header -->
+        <div class="section-header">
+          <div class="section-divider-line" aria-hidden="true">
+            <span class="divider-thick-bar"></span>
+          </div>
+          <div class="section-kicker font-mono gsap-fade-up">
+            <span class="accent-hash">#</span> 04 — INTERACTIVE CLI
+          </div>
+          <h2 class="section-title" data-split-title>
+            Developer <span class="gradient-text">Terminal Playground</span>
+          </h2>
+          <p class="section-subtitle gsap-fade-up">
+            Type commands below or click quick suggestions to interact directly with my developer profile.
+          </p>
+        </div>
+
+        <!-- Terminal Window Frame -->
+        <div class="terminal-shell scroll-reveal" id="terminalShell">
+          <!-- Terminal Title Bar -->
+          <div class="terminal-titlebar">
+            <div class="terminal-dots">
+              <span class="t-dot close"></span>
+              <span class="t-dot min"></span>
+              <span class="t-dot max"></span>
+            </div>
+            <div class="terminal-title-text font-mono">
+              <i class="fas fa-terminal"></i> om@portfolio:~ (bash)
+            </div>
+            <div class="terminal-actions">
+              <button class="t-btn font-mono" id="clearTermBtn" title="Clear Terminal"><i class="fas fa-trash-can"></i>
+                Clear</button>
+            </div>
+          </div>
+
+          <!-- Terminal Quick Commands Pills -->
+          <div class="terminal-quick-cmds">
+            <span class="quick-cmd-label font-mono">Quick Run:</span>
+            <button class="term-pill font-mono magnetic" data-run="help">help</button>
+            <button class="term-pill font-mono magnetic" data-run="skills">skills</button>
+            <button class="term-pill font-mono magnetic" data-run="projects">projects</button>
+            <button class="term-pill font-mono magnetic" data-run="experience">experience</button>
+            <button class="term-pill font-mono magnetic" data-run="contact">contact</button>
+            <button class="term-pill font-mono magnetic" data-run="hire">hire</button>
+            <button class="term-pill font-mono magnetic" data-run="matrix">matrix</button>
+            <button class="term-pill font-mono magnetic" data-run="clear">clear</button>
+          </div>
+
+          <!-- Terminal Output Screen -->
+          <div class="terminal-body font-mono" id="terminalBody">
+            <div class="terminal-line banner">
+              <pre class="ascii-banner">
+  ___  __  __   ____      _   _   _               _ 
+ / _ \|  \/  | |  _ \    / \ | |_| |__   ___   __| |
+| | | | |\/| | | |_) |  / _ \| __| '_ \ / _ \ / _` |
+| |_| | |  | | |  _ <  / ___ \ |_| | | | (_) | (_| |
+ \___/|_|  |_| |_| \_\/_/   \_\__|_| |_|\___/ \__,_|
+  Python &amp; Django Developer • Frappe ERPNext Specialist
+</pre>
+            </div>
+            <div class="terminal-line info">
+              Type <span class="term-hl">help</span> to view all available commands, or click any quick command above.
+            </div>
+          </div>
+
+          <!-- Terminal Input Row -->
+          <div class="terminal-input-row font-mono">
+            <span class="term-prompt"><span class="user-green">om@developer</span>:<span class="path-blue">~</span><span
+                class="dollar">$</span></span>
+            <input type="text" class="term-input" id="terminalInput"
+              placeholder="Type a command (e.g., 'help', 'skills', 'contact')..." autocomplete="off" spellcheck="false">
+            <button class="term-submit-btn" id="termSubmitBtn" aria-label="Run command"><i
+                class="fas fa-play"></i></button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ========================================================
+         PROJECTS SECTION
+    ======================================================== -->
+    <section class="section projects-section" id="projects">
+      <div class="section-container">
+
+        <!-- Section Header -->
+        <div class="section-header">
+          <div class="section-divider-line" aria-hidden="true">
+            <span class="divider-thick-bar"></span>
+          </div>
+          <div class="section-kicker font-mono gsap-fade-up">
+            <span class="accent-hash">#</span> 05 — FEATURED ARTIFACTS
+          </div>
+          <h2 class="section-title" data-split-title>
+            Featured Systems &amp; <span class="gradient-text">Shipped Work</span>
+          </h2>
+          <p class="section-subtitle gsap-fade-up">
+            Real-world backend architectures, ERP applications, and full-stack solutions built with Python.
+          </p>
+        </div>
+
+        <!-- Project Filter Nav -->
+        <div class="project-filter-nav scroll-reveal">
+          <button class="p-filter-btn active font-mono" data-p-filter="all">All Projects (4)</button>
+          <button class="p-filter-btn font-mono" data-p-filter="django">Python &amp; Django</button>
+          <button class="p-filter-btn font-mono" data-p-filter="erp">ERP &amp; Frappe</button>
+          <button class="p-filter-btn font-mono" data-p-filter="fullstack">Full-Stack Web</button>
+        </div>
+
+        <!-- Projects Grid -->
+        <div class="projects-grid" id="projectsGrid">
+
+          <!-- PROJECT 1: Tally to ERPNext Automated Data Sync Engine -->
+          <article class="project-card tilt-card scroll-reveal" data-p-cat="django erp fullstack">
+            <div class="card-spotlight"></div>
+
+            <div class="project-media-wrap">
+              <img src="Assets/img/tally_erpnext_sync.jpg" alt="Tally to ERPNext Automated Data Sync Integration Engine"
+                class="project-thumb" loading="lazy">
+              <div class="project-overlay">
+                <div class="overlay-buttons">
+                  <button class="btn-icon-overlay quick-view-btn magnetic" data-project="tallyerpnext"
+                    data-cursor="VIEW" title="Quick View Details">
+                    <i class="fas fa-eye"></i>
+                  </button>
+                  <a href="https://github.com/rathod1310" target="_blank" rel="noopener"
+                    class="btn-icon-overlay magnetic" data-cursor="CODE" title="Source Code">
+                    <i class="fab fa-github"></i>
+                  </a>
+                </div>
+              </div>
+              <span class="project-featured-badge active-dev font-mono"><i class="fas fa-spinner fa-spin"></i> Active
+                Project</span>
+            </div>
+
+            <div class="project-content">
+              <div class="project-meta-row">
+                <span class="project-type font-mono"><i class="fab fa-python"></i> Python &amp; Django Engine</span>
+                <span class="project-status font-mono text-amber"><i class="fas fa-hammer"></i> Active
+                  Development</span>
+              </div>
+              <h3 class="project-title">Tally to ERPNext Automated Data Sync Engine</h3>
+              <p class="project-excerpt">
+                Currently developing an enterprise data integration bridge connecting Tally ERP with ERPNext. Automating
+                financial ledger sync, XML/REST voucher imports, and accounting balance reconciliation.
+              </p>
+
+              <div class="project-key-highlights">
+                <div class="highlight-item"><i class="fas fa-check"></i> Real-time Tally XML &amp; ERPNext REST API Sync
+                </div>
+                <div class="highlight-item"><i class="fas fa-check"></i> Automated Background Schedulers &amp; Retry
+                  Logs</div>
+                <div class="highlight-item"><i class="fas fa-check"></i> Ledger Mapping &amp; Balance Reconciliation
+                </div>
+              </div>
+
+              <div class="project-tech-tags">
+                <span>Python 3</span>
+                <span>Django</span>
+                <span>ERPNext API</span>
+                <span>Frappe</span>
+                <span>XML</span>
+                <span>MySQL</span>
+              </div>
+
+              <div class="project-action-footer">
+                <button class="btn btn-sm btn-primary quick-view-btn magnetic" data-project="tallyerpnext"
+                  data-cursor="DETAILS">
+                  <span>Architecture &amp; Specs</span>
+                  <i class="fas fa-arrow-right"></i>
+                </button>
+                <a href="https://github.com/rathod1310" target="_blank" rel="noopener"
+                  class="btn btn-sm btn-ghost magnetic" data-cursor="GITHUB">
+                  <i class="fab fa-github"></i> Repo
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- PROJECT 2: Restaurant & Banquet Website -->
+          <article class="project-card tilt-card scroll-reveal" data-p-cat="django fullstack">
+            <div class="card-spotlight"></div>
+
+            <div class="project-media-wrap">
+              <img src="Assets/img/restaurant_project.jpg" alt="Restaurant & Banquet Management System"
+                class="project-thumb" loading="lazy">
+              <div class="project-overlay">
+                <div class="overlay-buttons">
+                  <button class="btn-icon-overlay quick-view-btn magnetic" data-project="restaurant" data-cursor="VIEW"
+                    title="Quick View Details">
+                    <i class="fas fa-eye"></i>
+                  </button>
+                  <a href="https://github.com/rathod1310" target="_blank" rel="noopener"
+                    class="btn-icon-overlay magnetic" data-cursor="CODE" title="Source Code">
+                    <i class="fab fa-github"></i>
+                  </a>
+                </div>
+              </div>
+              <span class="project-featured-badge font-mono"><i class="fas fa-star"></i> Featured</span>
+            </div>
+
+            <div class="project-content">
+              <div class="project-meta-row">
+                <span class="project-type font-mono"><i class="fab fa-python"></i> Django Web Application</span>
+                <span class="project-status font-mono text-emerald">Production Ready</span>
+              </div>
+              <h3 class="project-title">Dynamic Restaurant &amp; Banquet Booking Portal</h3>
+              <p class="project-excerpt">
+                A full-stack web application designed for dining and banquet hospitality, featuring dynamic digital menu
+                cataloging, table reservations, banquet booking inquiry management, and an admin control dashboard.
+              </p>
+
+              <div class="project-key-highlights">
+                <div class="highlight-item"><i class="fas fa-check"></i> Real-time Table &amp; Banquet Booking Engine
+                </div>
+                <div class="highlight-item"><i class="fas fa-check"></i> Dynamic Category &amp; Menu Item Management
+                </div>
+                <div class="highlight-item"><i class="fas fa-check"></i> Email Notification &amp; Inquiry Dispatch</div>
+              </div>
+
+              <div class="project-tech-tags">
+                <span>Python</span>
+                <span>Django MVT</span>
+                <span>SQLite / MySQL</span>
+                <span>Bootstrap 5</span>
+                <span>JavaScript</span>
+              </div>
+
+              <div class="project-action-footer">
+                <button class="btn btn-sm btn-primary quick-view-btn magnetic" data-project="restaurant"
+                  data-cursor="DETAILS">
+                  <span>Architecture &amp; Specs</span>
+                  <i class="fas fa-arrow-right"></i>
+                </button>
+                <a href="https://github.com/rathod1310" target="_blank" rel="noopener"
+                  class="btn btn-sm btn-ghost magnetic" data-cursor="GITHUB">
+                  <i class="fab fa-github"></i> Repo
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- PROJECT 3: Library Management System on ERPNext -->
+          <article class="project-card tilt-card scroll-reveal" data-p-cat="erp fullstack" style="--delay: 0.15s;">
+            <div class="card-spotlight"></div>
+
+            <div class="project-media-wrap">
+              <img src="Assets/img/library.webp" alt="Library Management System on ERPNext" class="project-thumb"
+                loading="lazy">
+              <div class="project-overlay">
+                <div class="overlay-buttons">
+                  <button class="btn-icon-overlay quick-view-btn magnetic" data-project="library" data-cursor="VIEW"
+                    title="Quick View Details">
+                    <i class="fas fa-eye"></i>
+                  </button>
+                  <a href="https://github.com/rathod1310" target="_blank" rel="noopener"
+                    class="btn-icon-overlay magnetic" data-cursor="CODE" title="Source Code">
+                    <i class="fab fa-github"></i>
+                  </a>
+                </div>
+              </div>
+              <span class="project-featured-badge erp font-mono"><i class="fas fa-cubes"></i> Frappe ERP</span>
+            </div>
+
+            <div class="project-content">
+              <div class="project-meta-row">
+                <span class="project-type font-mono"><i class="fas fa-boxes-stacked"></i> Frappe ERPNext Solution</span>
+                <span class="project-status font-mono text-emerald">Deployed</span>
+              </div>
+              <h3 class="project-title">Enterprise Library &amp; Asset Management ERP</h3>
+              <p class="project-excerpt">
+                Comprehensive enterprise module engineered on top of Frappe Framework and ERPNext to automate
+                cataloging, member subscriptions, multi-day borrowing lifecycles, and automated late return fine
+                computations.
+              </p>
+
+              <div class="project-key-highlights">
+                <div class="highlight-item"><i class="fas fa-check"></i> Custom DocTypes: Books, Members, Transactions
+                </div>
+                <div class="highlight-item"><i class="fas fa-check"></i> Server-side Hooks for Overdue Fine Calculation
+                </div>
+                <div class="highlight-item"><i class="fas fa-check"></i> Role-Based Permissions for Librarians &amp;
+                  Patrons</div>
+              </div>
+
+              <div class="project-tech-tags">
+                <span>Frappe Framework</span>
+                <span>ERPNext</span>
+                <span>Python</span>
+                <span>MariaDB</span>
+                <span>Jinja2</span>
+              </div>
+
+              <div class="project-action-footer">
+                <button class="btn btn-sm btn-primary quick-view-btn magnetic" data-project="library"
+                  data-cursor="DETAILS">
+                  <span>Architecture &amp; Specs</span>
+                  <i class="fas fa-arrow-right"></i>
+                </button>
+                <a href="https://github.com/rathod1310" target="_blank" rel="noopener"
+                  class="btn btn-sm btn-ghost magnetic" data-cursor="GITHUB">
+                  <i class="fab fa-github"></i> Repo
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- PROJECT 4: Full-Stack Job Portal Web Application -->
+          <article class="project-card tilt-card scroll-reveal" data-p-cat="django fullstack" style="--delay: 0.3s;">
+            <div class="card-spotlight"></div>
+
+            <div class="project-media-wrap">
+              <img src="Assets/img/job_portal.png" alt="Full-Stack Job Portal Web App" class="project-thumb"
+                loading="lazy">
+              <div class="project-overlay">
+                <div class="overlay-buttons">
+                  <button class="btn-icon-overlay quick-view-btn magnetic" data-project="jobportal" data-cursor="VIEW"
+                    title="Quick View Details">
+                    <i class="fas fa-eye"></i>
+                  </button>
+                  <a href="https://github.com/rathod1310" target="_blank" rel="noopener"
+                    class="btn-icon-overlay magnetic" data-cursor="CODE" title="Source Code">
+                    <i class="fab fa-github"></i>
+                  </a>
+                </div>
+              </div>
+              <span class="project-featured-badge font-mono"><i class="fas fa-briefcase"></i> Web App</span>
+            </div>
+
+            <div class="project-content">
+              <div class="project-meta-row">
+                <span class="project-type font-mono"><i class="fab fa-python"></i> Django / MySQL System</span>
+                <span class="project-status font-mono text-emerald">Production Ready</span>
+              </div>
+              <h3 class="project-title">Full-Stack Career &amp; Job Portal Platform</h3>
+              <p class="project-excerpt">
+                Scalable recruitment portal bridging job seekers and employers with dual-role authentication,
+                interactive resume uploads, search filters by location and skills, and application status tracking.
+              </p>
+
+              <div class="project-key-highlights">
+                <div class="highlight-item"><i class="fas fa-check"></i> Dual Role Auth: Jobseeker &amp; Recruiter
+                  Portals</div>
+                <div class="highlight-item"><i class="fas fa-check"></i> Real-time Application Pipeline &amp; Status
+                  Tracking</div>
+                <div class="highlight-item"><i class="fas fa-check"></i> Advanced Multi-parameter Search &amp; Filter
+                  Query</div>
+              </div>
+
+              <div class="project-tech-tags">
+                <span>Python</span>
+                <span>Django</span>
+                <span>MySQL</span>
+                <span>HTML5 / CSS3</span>
+                <span>JavaScript</span>
+              </div>
+
+              <div class="project-action-footer">
+                <button class="btn btn-sm btn-primary quick-view-btn magnetic" data-project="jobportal"
+                  data-cursor="DETAILS">
+                  <span>Architecture &amp; Specs</span>
+                  <i class="fas fa-arrow-right"></i>
+                </button>
+                <a href="https://github.com/rathod1310" target="_blank" rel="noopener"
+                  class="btn btn-sm btn-ghost magnetic" data-cursor="GITHUB">
+                  <i class="fab fa-github"></i> Repo
+                </a>
+              </div>
+            </div>
+          </article>
+
+        </div>
+
+        <!-- GitHub More Projects Callout -->
+        <div class="github-cta-banner scroll-reveal">
+          <div class="github-cta-content">
+            <i class="fab fa-github cta-gh-icon"></i>
+            <div>
+              <h3>Explore More Repositories &amp; Source Code</h3>
+              <p>Check out my active commits, experimental Python scripts, and ongoing projects on GitHub.</p>
+            </div>
+          </div>
+          <a href="https://github.com/rathod1310" target="_blank" rel="noopener" class="btn btn-outline magnetic"
+            data-cursor="GITHUB">
+            <span>Visit @rathod1310</span>
+            <i class="fas fa-arrow-up-right-from-square"></i>
+          </a>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ========================================================
+         CONTACT SECTION
+    ======================================================== -->
+    <section class="section contact-section" id="contact">
+      <div class="section-container">
+
+        <!-- Section Header -->
+        <div class="section-header">
+          <div class="section-divider-line" aria-hidden="true">
+            <span class="divider-thick-bar"></span>
+          </div>
+          <div class="section-kicker font-mono gsap-fade-up">
+            <span class="accent-hash">#</span> 06 — INITIATE CONNECTION
+          </div>
+          <h2 class="section-title" data-split-title>
+            Let's Build Something <span class="gradient-text">Exceptional</span>
+          </h2>
+          <p class="section-subtitle gsap-fade-up">
+            Open for Python / Django Developer positions, Frappe ERPNext customizations, and backend engineering roles.
+          </p>
+        </div>
+
+        <div class="contact-grid">
+
+          <!-- Left Column: Terminal Contact Info Card -->
+          <div class="contact-info-col scroll-reveal">
+
+            <div class="contact-terminal-box glass-card tilt-card" id="contactTiltCard">
+              <div class="card-spotlight"></div>
+
+              <div class="contact-term-bar">
+                <span class="term-dot red"></span>
+                <span class="term-dot yellow"></span>
+                <span class="term-dot green"></span>
+                <span class="term-file font-mono"><i class="fas fa-id-card"></i> contact_info.json</span>
+              </div>
+
+              <div class="contact-term-content font-mono">
+                <div class="json-line"><span class="j-key">"developer"</span>: <span class="j-str">"Om Rathod"</span>,
+                </div>
+                <div class="json-line"><span class="j-key">"role"</span>: <span class="j-str">"Python &amp; ERPNext
+                    Developer"</span>,</div>
+                <div class="json-line"><span class="j-key">"availability"</span>: <span class="j-bool">true</span>,
+                </div>
+                <div class="json-line"><span class="j-key">"location"</span>: <span class="j-str">"Ahmedabad, Gujarat,
+                    India"</span>,</div>
+                <div class="json-line"><span class="j-key">"preferred_roles"</span>: [</div>
+                <div class="json-subline"><span class="j-str">"Backend Developer"</span>,</div>
+                <div class="json-subline"><span class="j-str">"Python / Django Engineer"</span>,</div>
+                <div class="json-subline"><span class="j-str">"ERPNext Specialist"</span></div>
+                <div class="json-line">]</div>
+              </div>
+
+              <!-- Quick Copy Action Cards -->
+              <div class="quick-copy-list">
+
+                <!-- Email Copy -->
+                <div class="quick-copy-item">
+                  <div class="qc-icon"><i class="fas fa-envelope"></i></div>
+                  <div class="qc-details">
+                    <span class="qc-label">EMAIL ADDRESS</span>
+                    <a href="mailto:rathodom1310@gmail.com" class="qc-val">rathodom1310@gmail.com</a>
+                  </div>
+                  <button class="qc-copy-btn magnetic copy-trigger" data-copy="rathodom1310@gmail.com"
+                    data-cursor="COPY" title="Copy to clipboard">
+                    <i class="far fa-copy"></i>
+                  </button>
+                </div>
+
+                <!-- Phone Copy -->
+                <div class="quick-copy-item">
+                  <div class="qc-icon"><i class="fas fa-phone"></i></div>
+                  <div class="qc-details">
+                    <span class="qc-label">PHONE NUMBER</span>
+                    <a href="tel:+917600980312" class="qc-val">+91 76009 80312</a>
+                  </div>
+                  <button class="qc-copy-btn magnetic copy-trigger" data-copy="+91 7600980312" data-cursor="COPY"
+                    title="Copy to clipboard">
+                    <i class="far fa-copy"></i>
+                  </button>
+                </div>
+
+                <!-- Location Pin -->
+                <div class="quick-copy-item">
+                  <div class="qc-icon"><i class="fas fa-location-dot"></i></div>
+                  <div class="qc-details">
+                    <span class="qc-label">BASED IN</span>
+                    <span class="qc-val">Ahmedabad, Gujarat, India (IST)</span>
+                  </div>
+                  <span class="qc-badge font-mono">On-site / Remote</span>
+                </div>
+
+              </div>
+
+              <!-- Social Links Row -->
+              <div class="contact-social-row">
+                <a href="https://www.linkedin.com/in/rathod-om-230a28355/" target="_blank" rel="noopener"
+                  class="contact-social-pill magnetic" data-cursor="LINKEDIN">
+                  <i class="fab fa-linkedin-in"></i> LinkedIn
+                </a>
+                <a href="https://github.com/rathod1310" target="_blank" rel="noopener"
+                  class="contact-social-pill magnetic" data-cursor="GITHUB">
+                  <i class="fab fa-github"></i> GitHub
+                </a>
+                <a href="mailto:rathodom1310@gmail.com" class="contact-social-pill magnetic" data-cursor="EMAIL">
+                  <i class="fas fa-paper-plane"></i> Email Direct
+                </a>
+              </div>
+
+            </div>
+
+          </div>
+
+          <!-- Right Column: Interactive Message Form -->
+          <div class="contact-form-col scroll-reveal" style="--delay: 0.15s;">
+            <div class="contact-form-card glass-card">
+              <h3 class="form-title">Send a Direct Message</h3>
+              <p class="form-sub">Have a project, job opening, or want to discuss backend architecture? Leave a message.
+              </p>
+
+              <form class="contact-form" id="contactForm" onsubmit="return false;">
+
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="contactName" class="form-label font-mono"><span class="req">*</span> Your Name</label>
+                    <div class="input-wrap">
+                      <i class="fas fa-user input-icon"></i>
+                      <input type="text" id="contactName" name="name" class="form-input" placeholder="e.g. Alex Smith"
+                        required>
+                    </div>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="contactEmail" class="form-label font-mono"><span class="req">*</span> Email
+                      Address</label>
+                    <div class="input-wrap">
+                      <i class="fas fa-envelope input-icon"></i>
+                      <input type="email" id="contactEmail" name="email" class="form-input"
+                        placeholder="alex@company.com" required>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label for="contactSubject" class="form-label font-mono">Subject / Topic</label>
+                  <div class="input-wrap">
+                    <i class="fas fa-tag input-icon"></i>
+                    <input type="text" id="contactSubject" name="subject" class="form-input"
+                      placeholder="Project Inquiry / Job Opportunity / Collaboration">
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label for="contactMessage" class="form-label font-mono"><span class="req">*</span> Message</label>
+                  <div class="input-wrap textarea-wrap">
+                    <i class="fas fa-message input-icon"></i>
+                    <textarea id="contactMessage" name="message" class="form-textarea" rows="4"
+                      placeholder="Hello Om, I'd like to discuss an opportunity regarding..." required></textarea>
+                  </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-full magnetic" id="formSubmitBtn" data-cursor="SEND">
+                  <i class="fas fa-paper-plane"></i>
+                  <span>Send Message via Email Client</span>
+                </button>
+
+                <p class="form-note font-mono text-muted">
+                  <i class="fas fa-lock"></i> Your message will be formatted and sent directly via mailto link to
+                  rathodom1310@gmail.com.
+                </p>
+              </form>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========================================================
+       FOOTER
+  ======================================================== -->
+  <footer class="site-footer">
+    <div class="section-container footer-container">
+
+      <div class="footer-top">
+        <div class="footer-brand-col">
+          <a href="#hero" class="nav-brand magnetic" data-cursor="TOP">
+            <span class="brand-code">&lt;</span>
+            <span class="brand-name">om</span>
+            <span class="brand-dot">.</span>
+            <span class="brand-surname">rathod</span>
+            <span class="brand-code">/&gt;</span>
+          </a>
+          <p class="footer-tagline font-mono">
+            # Python Developer • Building reliable backend systems one clean commit at a time.
+          </p>
+          <div class="footer-social-links">
+            <a href="https://github.com/rathod1310" target="_blank" rel="noopener" class="footer-social-btn magnetic"
+              aria-label="GitHub"><i class="fab fa-github"></i></a>
+            <a href="https://www.linkedin.com/in/rathod-om-230a28355/" target="_blank" rel="noopener"
+              class="footer-social-btn magnetic" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+            <a href="mailto:rathodom1310@gmail.com" class="footer-social-btn magnetic" aria-label="Email"><i
+                class="fas fa-envelope"></i></a>
+            <a href="tel:+917600980312" class="footer-social-btn magnetic" aria-label="Phone"><i
+                class="fas fa-phone"></i></a>
+          </div>
+        </div>
+
+        <div class="footer-links-col">
+          <h4 class="footer-col-title font-mono">Navigation</h4>
+          <ul class="footer-nav-list">
+            <li><a href="#hero">01. Home</a></li>
+            <li><a href="#about">02. About &amp; Bio</a></li>
+            <li><a href="#skills">03. Requirements.txt</a></li>
+            <li><a href="#journey">04. Journey Timeline</a></li>
+            <li><a href="#terminal">05. Interactive CLI</a></li>
+            <li><a href="#projects">06. Shipped Projects</a></li>
+            <li><a href="#contact">07. Contact Hub</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-links-col">
+          <h4 class="footer-col-title font-mono">Tech Stack</h4>
+          <ul class="footer-nav-list">
+            <li><span class="footer-text-pill"><i class="fab fa-python"></i> Python 3</span></li>
+            <li><span class="footer-text-pill"><i class="fas fa-fire"></i> Django &amp; DRF</span></li>
+            <li><span class="footer-text-pill"><i class="fas fa-cubes"></i> Frappe Framework</span></li>
+            <li><span class="footer-text-pill"><i class="fas fa-boxes-stacked"></i> ERPNext Core</span></li>
+            <li><span class="footer-text-pill"><i class="fas fa-database"></i> MySQL / MariaDB</span></li>
+            <li><span class="footer-text-pill"><i class="fab fa-linux"></i> Linux / Ubuntu</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div class="footer-copy font-mono">
+          &copy; 2026 Om Rathod. Crafted with precision, vanilla modern CSS &amp; JavaScript.
+        </div>
+        <div class="footer-status-pill font-mono">
+          <span class="pulse-dot"></span> System Status: All Systems Operational
+        </div>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- Scroll to Top Floating Button -->
+  <button class="scroll-top-btn magnetic" id="scrollTopBtn" aria-label="Scroll to top of page" data-cursor="TOP">
+    <i class="fas fa-arrow-up"></i>
+  </button>
+
+  <!-- Toast Notification Container -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <!-- PROJECT DETAILS QUICK VIEW MODAL -->
+  <div class="modal-backdrop" id="projectModal" aria-hidden="true" role="dialog">
+    <div class="modal-card glass-card" id="modalCard">
+      <button class="modal-close-btn magnetic" id="modalCloseBtn" aria-label="Close modal">
+        <i class="fas fa-xmark"></i>
+      </button>
+
+      <div class="modal-header">
+        <div class="modal-tag-row font-mono" id="modalCategory">Python / Django</div>
+        <h2 class="modal-title" id="modalTitle">Project Title</h2>
+      </div>
+
+      <div class="modal-body">
+        <div class="modal-media-box">
+          <img src="" alt="Project Preview" id="modalImg" class="modal-img">
+        </div>
+
+        <div class="modal-details-content">
+          <h3 class="modal-section-title">System Overview</h3>
+          <p id="modalOverview" class="modal-p">Project description goes here.</p>
+
+          <h3 class="modal-section-title">Key Architectural Features</h3>
+          <ul id="modalFeatures" class="modal-feature-list"></ul>
+
+          <h3 class="modal-section-title">Technologies &amp; Tools Used</h3>
+          <div id="modalTechStack" class="modal-tech-pills"></div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <a href="https://github.com/rathod1310" target="_blank" rel="noopener" class="btn btn-outline"
+          id="modalRepoBtn">
+          <i class="fab fa-github"></i> View GitHub Repository
+        </a>
+        <a href="mailto:rathodom1310@gmail.com?subject=Inquiry%20about%20Project" class="btn btn-primary"
+          id="modalDiscussBtn">
+          <i class="fas fa-comments"></i> Discuss This Project
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main JavaScript File -->
+  <script src="script.js"></script>
+</body>
+
+</html>
