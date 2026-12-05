@@ -24,64 +24,62 @@
 
   // Project Details Database for Quick View Modal
   const projectDatabase = {
-    tallyerpnext: {
-      category: "Python • Django • ERPNext (Active Project)",
-      title: "Tally to ERPNext Automated Data Sync Engine",
-      img: "Assets/img/tally_erpnext_sync.jpg",
-      overview: "Currently in active development: An enterprise-grade bidirectional synchronization middleware engineered with Python and Django to seamlessly bridge Tally ERP with ERPNext. It automates financial ledger exchange, sales and purchase voucher replication, master data mapping, inventory balance synchronization, and tax ledger reconciliation with real-time audit logging.",
+    hotel: {
+      category: "Frappe Framework • ERPNext",
+      title: "Hotel Management System",
+      img: "Assets/img/hotel_management.svg",
+      overview: "A Hotel Management System built on Frappe ERPNext to manage rooms, guests, bookings, and billing in one place, digitizing front-desk operations.",
       features: [
-        "Automated bidirectional sync for Ledgers, Masters, Invoices, and Payment Vouchers between Tally & ERPNext.",
-        "High-performance XML request generation and parsing engine interfacing with Tally's HTTP/ODBC server.",
-        "Frappe / ERPNext REST API integration with token-based authentication and batch data insertion.",
-        "Django admin dashboard for live sync monitoring, manual trigger overrides, failed queue retries, and audit logs.",
-        "Automated reconciliation mechanism ensuring zero data discrepancy in accounting balances and tax computations."
+        "Custom DocTypes for Room, Room Type, Guest, Reservation, and Check-In/Check-Out.",
+        "Linked DocTypes and fields connecting guests, rooms, and reservations, with room status tracking (Available, Occupied, Reserved, Under Maintenance).",
+        "Workflows for the booking lifecycle: Reservation, Confirmation, Check-In, Check-Out, and Cancellation.",
+        "Server Scripts that validate room availability, prevent double bookings, and auto-calculate stay duration and total charges.",
+        "Custom reports and dashboards for occupancy, revenue, and booking status."
       ],
-      techStack: ["Python 3", "Django", "ERPNext REST API", "Frappe Framework", "XML / TDL", "MySQL", "Requests", "Background Workers"],
+      techStack: ["Frappe Framework", "ERPNext", "Python", "Server Scripts", "Workflows", "MariaDB"],
       repo: "https://github.com/rathod1310"
     },
-    restaurant: {
+    admission: {
       category: "Python • Django Full-Stack",
-      title: "Dynamic Restaurant & Banquet Booking Platform",
-      img: "Assets/img/restaurant_project.jpg",
-      overview: "An end-to-end full-stack web application designed for hospitality businesses to showcase culinary offerings, manage online table reservations, handle banquet inquiries, and maintain digital menus through a customized Django administration interface.",
+      title: "Student Admission Portal",
+      img: "Assets/img/admission_portal.svg",
+      overview: "A full-stack student Admission Portal built with Python and Django to digitize and streamline the college admission process.",
       features: [
-        "Interactive digital menu with category filtering (Appetizers, Main Course, Desserts, Beverages).",
-        "Automated booking engine for dining table reservations and large-scale banquet inquiries.",
-        "Secure customer inquiry dispatch and notifications via SMTP email backend.",
-        "Role-based administrative dashboard for menu item updates, order logs, and booking approvals.",
-        "Fully responsive and mobile-optimized user interface with CSS grid and modern styling."
+        "Modules for student registration, online application forms, document upload, and admission status tracking.",
+        "Admin dashboard for reviewing applications, managing approvals, and generating admission reports.",
+        "MySQL database for student, course, and application data, with data validation.",
+        "Django authentication for secure role-based access for students and administrators.",
+        "Form validation and file-upload checks to keep application data accurate and consistent."
       ],
-      techStack: ["Python 3", "Django MVT", "SQLite3 / MySQL", "HTML5", "CSS3", "JavaScript", "Bootstrap 5"],
+      techStack: ["Python", "Django", "Django ORM", "MySQL", "HTML", "CSS"],
+      repo: "https://github.com/rathod1310"
+    },
+    school: {
+      category: "Python • Django Web App",
+      title: "School Management System",
+      img: "Assets/img/school_management.svg",
+      overview: "A School Management System built with Python and Django to manage student data and daily school operations in one place.",
+      features: [
+        "Student management module to store, update, and view student records.",
+        "Attendance module to record and track daily student attendance.",
+        "Holiday module to manage and display school holidays and the academic calendar.",
+        "CRUD operations and an admin interface for managing student and attendance data.",
+        "Responsive frontend with search / filter options to find student records and attendance quickly."
+      ],
+      techStack: ["Python", "Django", "HTML5", "CSS3", "JavaScript"],
       repo: "https://github.com/rathod1310"
     },
     library: {
-      category: "Frappe Framework • ERPNext Enterprise",
-      title: "Enterprise Library & Asset Management ERP System",
+      category: "Frappe Framework • ERPNext",
+      title: "Library Management System",
       img: "Assets/img/library.webp",
-      overview: "A specialized ERP solution engineered on top of the Frappe Framework and ERPNext platform to automate the entire book asset lifecycle, member subscriptions, multi-day loan tracking, and real-time fine calculation.",
+      overview: "A Library Management System built on Frappe ERPNext to manage books, members, and borrowing records.",
       features: [
-        "Custom DocTypes for Book Titles, Physical Copies, Member Profiles, and Loan Transactions.",
-        "Automated overdue fine computation with server-side Python hooks and scheduled cron triggers.",
-        "Comprehensive role-based permission system distinguishing Librarians, Auditors, and Patrons.",
-        "Dynamic MariaDB SQL queries for real-time inventory ledger and loan frequency reports.",
-        "Automated email notifications for upcoming return deadlines and member renewal alerts."
+        "Customized DocTypes and workflows to support book issue, return, and member management.",
+        "Linked DocTypes and fields connecting books, members, and transactions.",
+        "Client Scripts or Server Scripts to automate checks such as book availability and due dates."
       ],
-      techStack: ["Frappe Framework", "ERPNext", "Python", "MariaDB", "Jinja2", "Linux / Ubuntu", "REST API"],
-      repo: "https://github.com/rathod1310"
-    },
-    jobportal: {
-      category: "Python • Django Web Architecture",
-      title: "Full-Stack Career & Job Recruitment Portal",
-      img: "Assets/img/job_portal.png",
-      overview: "A comprehensive recruitment platform connecting hiring managers and job candidates. Features dual-portal authentication, resume upload pipelines, location/category job filters, and live application lifecycle management.",
-      features: [
-        "Dual-role authentication & access control (Job Seeker vs Employer / Recruiter).",
-        "Job posting, candidate application tracking pipeline, and status update workflows.",
-        "Multi-parameter search engine with filtering by skill tag, experience level, and city location.",
-        "Resume and portfolio document upload handling with secure storage verification.",
-        "Database normalization in MySQL with foreign key relationships for fast search lookups."
-      ],
-      techStack: ["Python 3", "Django", "MySQL", "HTML5", "CSS3", "JavaScript", "FontAwesome"],
+      techStack: ["Frappe Framework", "ERPNext", "Python", "Client Scripts", "Server Scripts"],
       repo: "https://github.com/rathod1310"
     }
   };
@@ -783,11 +781,11 @@
           appendOutput(`
 <span class="term-out-info">Developer Profile:</span>
   Name:        Om Rathod
-  Role:        Python & Django Backend Developer | Frappe ERPNext Specialist
+  Role:        Python Developer | Django, DRF & ERPNext / Frappe
   Location:    Ahmedabad, Gujarat, India
-  Education:   MCA (Master of Computer Applications) • BCA (Completed)
-  Experience:  0.6+ Years (Pseudocode Infotech & Pseudocode Technolab)
-  Focus:       Scalable REST APIs, Database Optimization, ERP Customizations, Data Sync Middleware
+  Education:   MCA (2024 – 2026) • BCA (2021 – 2024)
+  Experience:  Jr. Python Developer, NivaSync Infotech Pvt. Ltd (Feb 2026 – Present)
+  Focus:       Django web apps, REST APIs, ERPNext customization, clean maintainable code
           `);
           break;
 
@@ -795,27 +793,28 @@
         case "tech":
         case "stack":
           appendOutput(`
-<span class="term-out-info">Technical Arsenal:</span>
-  • Languages:      Python 3, JavaScript (Basics), SQL, HTML5, CSS3, Bash
-  • Frameworks:     Django, Django REST Framework (DRF), Frappe Framework
-  • ERP Platform:   ERPNext (Buying, Selling, Stock, Manufacturing, Custom DocTypes, Tally Sync)
-  • Databases:      MySQL, MariaDB, SQLite3
-  • Tools & OS:     Linux / Ubuntu, Git, GitHub, Postman, Jinja2, XML
+<span class="term-out-info">Technical Skills:</span>
+  • Languages:      Python, JavaScript
+  • Backend & ERP:  Django, Django REST Framework (DRF), Frappe Framework, ERPNext
+  • Frontend:       HTML5, CSS3, Bootstrap
+  • Databases:      SQL, MySQL, MariaDB
+  • Cloud & Deploy: Docker, Linux
+  • Tools & IDEs:   Git, GitHub, Postman, Visual Studio Code, Cursor, Antigravity
           `);
           break;
 
         case "projects":
         case "work":
           appendOutput(`
-<span class="term-out-info">Shipped & Active Projects:</span>
-  1. <span class="term-hl">Tally to ERPNext Data Sync Engine</span> (Python, Django, ERPNext API, XML) <span class="text-amber">[Active Development]</span>
-     - Automated financial ledger sync, voucher replication, live reconciliation.
-  2. <span class="term-hl">Restaurant & Banquet Booking Portal</span> (Python, Django, SQLite, Bootstrap)
-     - Dynamic menu management, table reservations, banquet inquiry pipeline.
-  3. <span class="term-hl">Library Management System</span> (Frappe Framework, ERPNext, Python, MariaDB)
-     - Book asset lifecycle, membership subscriptions, overdue fine computation.
-  4. <span class="term-hl">Career & Job Recruitment Portal</span> (Django, Python, MySQL)
-     - Dual-role jobseeker/employer auth, application pipeline, skill filtering.
+<span class="term-out-info">Projects:</span>
+  1. <span class="term-hl">Hotel Management System</span> (ERPNext, Frappe Framework)
+     - Rooms, guests, bookings, billing; booking workflow; double-booking prevention.
+  2. <span class="term-hl">Student Admission Portal</span> (Python, Django, MySQL)
+     - Online applications, document upload, status tracking, admin approvals.
+  3. <span class="term-hl">School Management System</span> (Python, Django)
+     - Student records, daily attendance, holiday calendar, search / filter.
+  4. <span class="term-hl">Library Management System</span> (ERPNext, Frappe Framework)
+     - Books, members, issue / return workflows, availability and due-date checks.
           `);
           break;
 
@@ -823,12 +822,12 @@
         case "jobs":
           appendOutput(`
 <span class="term-out-info">Work Experience:</span>
-  • <span class="term-hl">Pseudocode Infotech</span> (Apr 2023 – May 2024)
-    Role: Python & ERPNext Developer
-    - Custom DocTypes, server-side hooks, MariaDB queries, ERP workflow optimization.
+  • <span class="term-hl">NivaSync Infotech Pvt. Ltd</span> (Feb 2026 – Present)
+    Role: Jr. Python Developer
+    - Django + MySQL web apps, DRF APIs, ERPNext/Frappe DocTypes, workflows, Client/Server Scripts, Query Reports.
   • <span class="term-hl">Pseudocode Technolab</span> (Oct 2023 – Apr 2024)
-    Role: Python Developer Intern (6 Months)
-    - Full-stack web modules, Django APIs, database normalization, auth systems.
+    Role: Python Developer Intern (Academic Internship, BCA Final Semester)
+    - Django web development, backend logic, debugging, ERPNext/Frappe fundamentals.
           `);
           break;
 
@@ -836,9 +835,8 @@
         case "degree":
           appendOutput(`
 <span class="term-out-info">Academic Qualifications:</span>
-  • MCA - Master of Computer Applications (Completed, BAOU)
-  • BCA - Bachelor of Computer Applications (Graduated, President Institute)
-  • HSC - Higher Secondary Certificate (Completed, Mangaldeep Vidhyalay)
+  • MCA - Master of Computer Application, Dr. Baba Saheb Ambedkar Open University (2024 – 2026)
+  • BCA - Bachelor of Computer Application, President Institute of Computer Application (2021 – 2024)
           `);
           break;
 
@@ -856,7 +854,7 @@
         case "hire":
           appendOutput(`
 <span class="term-out-success">Ready for Hire!</span>
-I am actively seeking Python Developer, Django Backend Engineer, and ERPNext Specialist roles.
+I am open to Python Developer, Django Backend, and ERPNext / Frappe Developer roles.
 Reach out at: <span class="term-hl">rathodom1310@gmail.com</span> or call <span class="term-hl">+91 76009 80312</span>
           `);
           sfx.success();
@@ -866,8 +864,8 @@ Reach out at: <span class="term-hl">rathodom1310@gmail.com</span> or call <span 
         case "cv":
           appendOutput(`<span class="term-out-success">Initiating resume download...</span>`);
           const dlLink = document.createElement("a");
-          dlLink.href = "Assets/Om_Rathod_Python_Developer.pdf";
-          dlLink.download = "Om_Rathod_Python_Developer.pdf";
+          dlLink.href = "Assets/Om_Rathod_Python_Developer_CV.pdf";
+          dlLink.download = "Om_Rathod_Python_Developer_CV.pdf";
           dlLink.click();
           sfx.success();
           break;
@@ -902,7 +900,7 @@ Reach out at: <span class="term-hl">rathodom1310@gmail.com</span> or call <span 
         self.status = "Open for opportunities"</span>
               `);
             } else if (filename === "requirements.txt") {
-              appendOutput(`python>=3.10<br>django>=4.2<br>frappe>=14.0<br>mysqlclient>=2.1.0`);
+              appendOutput(`python<br>django<br>djangorestframework<br>frappe<br>mysqlclient`);
             } else {
               appendOutput(`<span class="term-out-error">cat: ${escapeHtml(filename)}: No such file or directory</span>`);
             }
@@ -1792,4 +1790,3 @@ Reach out at: <span class="term-hl">rathodom1310@gmail.com</span> or call <span 
     initPageLoader();
   });
 })();
-
